@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-night text-snow font-body antialiased;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Strong, always-visible keyboard focus */
+:focus-visible {
+  outline: 3px solid theme("colors.pulse.DEFAULT");
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: rgba(77, 163, 255, 0.35);
+}
+
+/* Skip link for keyboard users */
+.skip-link {
+  @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-pulse px-5 py-3 font-semibold text-night transition-transform;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Soft grid backdrop used behind the hero */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(77, 163, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 163, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 20%, black 35%, transparent 78%);
+}
+
+/* Utility: vertical 9:16 frame */
+.frame-9x16 {
+  aspect-ratio: 9 / 16;
+}
